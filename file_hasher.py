@@ -22,23 +22,63 @@ def calculate_sha256(file_path):
         print("Error: Permission denied!")
         return None
 
+def save_hash(file_hash, hash_file):
+
+    with open(hash_file, "w") as file:
+        file.write(file_hash)
+
+
+    print("Original hash saved successfully!")
+
+def verify_integrity(file_hash, hash_file):
+    try:
+        with open(hash_file, "r") as file:
+            original_hash = file.read().strip()
+
+        if original_hash == file_hash:
+            print("INTEGRITY VERIFIED!")
+
+        else:
+            print("WARNING: FILE MODIFIED!")
+
+    except FileNotFoundError:
+        print("Original hash not found. Register the file first.")
+
+
 
 def main():
-    print("==== SHA-256 FILE HASHER ====")
 
-    file_path = input("Enter File path: ")
+    print("===== FILEGUARD =====")
+    print("1. Calculate SHA-256")
+    print("2. Register file")
+    print("3. Verify file integrity")
+
+    choice = input("Enter your choice: ")
+
+    file_path = input("Enter file path: ")
 
     if not os.path.isfile(file_path):
-        print("Invalid File Path!")
+        print("Invalid file path!")
         return
-
 
     file_hash = calculate_sha256(file_path)
 
-    if file_hash:
-        print("\nFile:", os.path.basename(file_path))
+    if not file_hash:
+        return
+
+    hash_file = file_path + ".sha256"
+
+    if choice == "1":
         print("SHA-256 Hash:", file_hash)
-        print("\nFile hashing completed successfully!")
+
+    elif choice == "2":
+        save_hash(file_hash, hash_file)
+
+    elif choice == "3":
+        verify_integrity(file_hash, hash_file)
+
+    else:
+        print("Invalid choice!")
 
 
 if __name__ == "__main__":
