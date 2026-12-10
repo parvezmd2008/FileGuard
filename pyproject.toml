@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fileguard-local"
+version = "2.0.1"
+description = "Private file integrity desktop workspace"
+requires-python = ">=3.12"
+readme = "README.md"
+dependencies = []
+
+[project.optional-dependencies]
+desktop = ["pywebview==6.2.1"]
+test = ["playwright>=1.50,<2"]
+
+[project.scripts]
+fileguard = "fileguard:main"
+
+[tool.setuptools]
+py-modules = ["fileguard", "desktop_app", "desktop_store"]
+packages = ["fileguard_ui"]
+
+[tool.setuptools.package-data]
+fileguard_ui = ["*.html", "*.css", "*.js"]
+
+[project.gui-scripts]
+fileguard-desktop = "desktop_app:main"

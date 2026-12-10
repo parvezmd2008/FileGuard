@@ -1,0 +1,1 @@
+"""Bundled offline interface assets."""

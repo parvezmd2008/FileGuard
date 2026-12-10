@@ -1,0 +1,42 @@
+name: FileGuard verification
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python: ['3.12', '3.13']
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install --upgrade pip
+      - run: python -B -m unittest discover -s tests -v
+      - run: python scripts/verify_install.py
+      - name: Install desktop and browser-test dependencies
+        if: runner.os == 'Windows'
+        run: python -m pip install ".[desktop,test]"
+      - name: Verify web interface
+        if: runner.os == 'Windows'
+        run: python scripts/verify_ui.py
+      - name: Verify native desktop bridge
+        if: runner.os == 'Windows'
+        run: python scripts/verify_native.py
+  security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install --upgrade pip
+      - run: python -m pip install ".[desktop]" pip-audit bandit
+      - name: Check known dependency vulnerabilities
+        run: python -m pip_audit --local --skip-editable
+      - name: Check medium and high severity source findings
+        run: python -m bandit -ll desktop_app.py desktop_store.py fileguard.py
