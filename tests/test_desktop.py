@@ -18,7 +18,7 @@ class DesktopTests(unittest.TestCase):
 
     def test_persistence_and_clean_check(self):
         reopened = Store(self.root / 'settings')
-        self.assertEqual(reopened.folders(), [(self.key, str(self.folder))])
+        self.assertEqual(reopened.folders(), [(self.key, str(self.folder.resolve()))])
         self.assertFalse(any(reopened.check(self.key)[1].values()))
 
     def test_review_accept_and_history_export(self):
