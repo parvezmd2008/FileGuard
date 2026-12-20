@@ -4,6 +4,8 @@
 
 [Download for Windows](https://github.com/parvezmd2008/FileGuard/releases/latest) · [Security](SECURITY.md) · [Report an issue](https://github.com/parvezmd2008/FileGuard/issues)
 
+**On this page** · [Install](#install-and-start) · [Usage](#how-to-use-it) · [Security](#privacy-and-security) · [Development](#run-from-source) · [Project layout](#project-layout)
+
 ![FileGuard desktop interface](docs/images/fileguard.png)
 
 ## Install and start
